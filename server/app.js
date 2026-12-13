@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -7,6 +8,7 @@ const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
 
+app.set('trust proxy', 1);
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json({ limit: '10kb' }));
@@ -20,6 +22,11 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/residents', require('./routes/residentRoutes'));
 app.use('/api/requests', require('./routes/requestRoutes'));
+
+// Serve the built React app, if present, from the same server
+const clientDist = path.join(__dirname, '../client/dist');
+app.use(express.static(clientDist));
+app.get(/^(?!\/api).*/, (req, res, next) => res.sendFile(path.join(clientDist, 'index.html'), (err) => err && next()));
 
 app.use(notFound);
 app.use(errorHandler);
