@@ -147,6 +147,7 @@ I used Code0 (CodeZero) in VS Code with GitHub Copilot CLI as the coding agent.
 | 2 | Refactoring the Residents page | Move the `Row` component outside `Residents` without changing behaviour | Moved `Row` and passed `act` as a prop, then tried to run a build | Reviewed the diff, rejected commands with invalid paths and ran the build myself | Refactor in place and the client builds |
 | 3 | Understanding login and roles | Explain login, JWT and admin/resident roles with exact lines, without changing anything | Traced login, token creation and checking, and the server and client role guards | Checked `token.js` and `auth.js`: the token holds only the user ID, and the role is read from the database | I can explain how access is controlled |
 | 4 | Fixing error handling | Review `error.js`, then make `NotBeforeError` return 401 | Found that `NotBeforeError` returned 500 and updated the JWT branch | Reviewed the one-line diff and checked the syntax | Such tokens now return 401 |
+| 5 | Preventing duplicate submissions | Disable the request action buttons while an API call is running | Added a `busy` state in `act` and disabled the four action buttons | Reviewed the diff and built the client | Buttons stay disabled until the call finishes |
 
 Outside Code0, I also used Claude to test the application and fix several bugs, including the join/confirm race, duplicate flat numbers and expired sessions.
 

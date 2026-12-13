@@ -12,6 +12,7 @@ export default function RequestDetail() {
   const [error, setError] = useState('');
   const [vendorName, setVendorName] = useState('');
   const [slabs, setSlabs] = useState(emptySlabs);
+  const [busy, setBusy] = useState(false);
 
   const errorRef = useRef(null);
 
@@ -33,12 +34,16 @@ export default function RequestDetail() {
   }, [load]);
 
   const act = async (fn) => {
+    if (busy) return;
     setError('');
+    setBusy(true);
     try {
       await fn();
       await load();
     } catch (err) {
       setError(errMsg(err));
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -75,7 +80,7 @@ export default function RequestDetail() {
 
         {user.role === 'resident' && isOpen && flatJoined && !joined && <p className="muted">Your flat has already joined.</p>}
         {user.role === 'resident' && isOpen && (joined || !flatJoined) && (
-          <button className={joined ? 'btn ghost' : 'btn'} onClick={() => act(() => (joined ? api.delete(`/requests/${id}/join`) : api.post(`/requests/${id}/join`)))}>
+          <button disabled={busy} className={joined ? 'btn ghost' : 'btn'} onClick={() => act(() => (joined ? api.delete(`/requests/${id}/join`) : api.post(`/requests/${id}/join`)))}>
             {joined ? 'Leave this request' : 'Join this request'}
           </button>
         )}
@@ -104,19 +109,19 @@ export default function RequestDetail() {
           ))}
           <div className="row">
             <button type="button" className="btn ghost" onClick={() => setSlabs([...slabs, { minParticipants: '', price: '' }])}>Add slab</button>
-            <button className="btn" onClick={() => act(() => api.patch(`/requests/${id}/confirm`, { vendorName, slabs }))}>Confirm request</button>
+            <button disabled={busy} className="btn" onClick={() => act(() => api.patch(`/requests/${id}/confirm`, { vendorName, slabs }))}>Confirm request</button>
           </div>
         </div>
       )}
 
       {user.role === 'admin' && !isOpen && r.status === 'confirmed' && (
         <div className="row">
-          <button className="btn" onClick={() => act(() => api.patch(`/requests/${id}/status`, { status: 'completed' }))}>Mark completed</button>
+          <button disabled={busy} className="btn" onClick={() => act(() => api.patch(`/requests/${id}/status`, { status: 'completed' }))}>Mark completed</button>
         </div>
       )}
       {user.role === 'admin' && (isOpen || r.status === 'confirmed') && (
         <div className="row">
-          <button className="btn danger" onClick={() => window.confirm('Cancel this request?') && act(() => api.patch(`/requests/${id}/status`, { status: 'cancelled' }))}>Cancel request</button>
+          <button disabled={busy} className="btn danger" onClick={() => window.confirm('Cancel this request?') && act(() => api.patch(`/requests/${id}/status`, { status: 'cancelled' }))}>Cancel request</button>
         </div>
       )}
     </>
