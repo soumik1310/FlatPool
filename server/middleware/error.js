@@ -19,7 +19,7 @@ exports.errorHandler = (err, req, res, next) => {
   } else if (err.code === 11000) {
     status = 409;
     message = `${Object.keys(err.keyValue || {}).join(', ') || 'Value'} already exists`;
-  } else if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
+  } else if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError' || err.name === 'NotBeforeError') {
     status = 401;
     message = 'Invalid or expired token, please log in again';
   } else if (err.type === 'entity.parse.failed') {

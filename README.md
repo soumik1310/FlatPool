@@ -146,6 +146,7 @@ I used Code0 (CodeZero) in VS Code with GitHub Copilot CLI as the coding agent.
 | 1 | Understanding the join and confirm flow | Explain both flows and why `lock.js` is needed, with exact lines | Traced routes, handlers and validation, and explained the race the lock prevents | Checked the lines in `requestController.js` and `lock.js`; noted that lodging a request is not locked | I can explain the lock and its single-server limit |
 | 2 | Refactoring the Residents page | Move the `Row` component outside `Residents` without changing behaviour | Moved `Row` and passed `act` as a prop, then tried to run a build | Reviewed the diff, rejected commands with invalid paths and ran the build myself | Refactor in place and the client builds |
 | 3 | Understanding login and roles | Explain login, JWT and admin/resident roles with exact lines, without changing anything | Traced login, token creation and checking, and the server and client role guards | Checked `token.js` and `auth.js`: the token holds only the user ID, and the role is read from the database | I can explain how access is controlled |
+| 4 | Fixing error handling | Review `error.js`, then make `NotBeforeError` return 401 | Found that `NotBeforeError` returned 500 and updated the JWT branch | Reviewed the one-line diff and checked the syntax | Such tokens now return 401 |
 
 Outside Code0, I also used Claude to test the application and fix several bugs, including the join/confirm race, duplicate flat numbers and expired sessions.
 
