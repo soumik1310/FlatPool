@@ -139,13 +139,14 @@ Result at the time of writing: 4 suites, 42 tests passing.
 
 ## AI development experience (Code0)
 
-_Fill this in with real usage after you have used Code0. For each entry, record what you asked, what it produced, what you checked or changed yourself, and the outcome._
+I used Code0 (CodeZero) in VS Code with GitHub Copilot CLI as the coding agent.
 
 | # | Task | Prompt (summary) | What Code0 did | What I verified or changed | Outcome |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
+| 1 | Understanding the join and confirm flow | Explain both flows and why `lock.js` is needed, with exact lines | Traced routes, handlers and validation, and explained the race the lock prevents | Checked the lines in `requestController.js` and `lock.js`; noted that lodging a request is not locked | I can explain the lock and its single-server limit |
+| 2 | Refactoring the Residents page | Move the `Row` component outside `Residents` without changing behaviour | Moved `Row` and passed `act` as a prop, then tried to run a build | Reviewed the diff, rejected commands with invalid paths and ran the build myself | Refactor in place and the client builds |
+
+Outside Code0, I also used Claude to test the application and fix several bugs, including the join/confirm race, duplicate flat numbers and expired sessions.
 
 ## Known limitations
 
